@@ -1,5 +1,7 @@
 package es.aula;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -18,6 +20,12 @@ public class Film {
     @Column(name = "title", nullable = false)
     private String title;
 
+    @Column(name = "rental_rate", nullable = false)
+    private BigDecimal rentalRate;
+
+    @Column(name = "language_id", nullable = false)
+    private Integer languageId;
+
     public Film() {
     }
 
@@ -27,6 +35,22 @@ public class Film {
 
     public void setFilmId(Integer filmId) {
         this.filmId = filmId;
+    }
+
+    public BigDecimal getRentalRate() {
+        return rentalRate;
+    }
+
+    public void setRentalRate(BigDecimal rentalRate) {
+        this.rentalRate = rentalRate;
+    }
+
+    public Integer getLanguageId() {
+        return languageId;
+    }
+
+    public void setLanguageId(Integer languageId) {
+        this.languageId = languageId;
     }
 
     public String getTitle() {
